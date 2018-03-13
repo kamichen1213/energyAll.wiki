@@ -1,0 +1,18 @@
+Welcome to the energyAll wiki!
+1.在任意路径下，Clone相关代码
+  $ git@github.com:kamichen1213/energyAll.git
+
+2.项目启动时需连接mysql及redis，本地或服务器端搭建相关环境
+
+3.执行mysql脚本，脚本存放路径：
+  guns-admin/sql/guns.sql
+
+4.修改guns-admin/src/main/resources/application.yml：  
+  a.本地可以先不介入Eureka服务注册中心，将eureka配置全部注释
+  b.搜索jdbc:mysql://10.64.22.46:3306/，将mysql访问路径替换为本地或服务器端搭建的mysql地址，同时修改相关用户名及密码
+  c.修改spring:
+		redis:
+    下的相关配置信息，包括host/port/password,替换为在本地或服务器端搭建的redis环境
+
+5.启动后访问localhost:9080
+  登录用户名密码:admin/111111
